@@ -1,0 +1,171 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Hooper Services design system.
+ * Cream paper, deep forest green ink, bright leaf-green accents.
+ * Geometric sans (Jost) for everything, uppercase display headings.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-leaf: var(--leaf);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-sand: var(--sand);
+  --color-sky: var(--sky);
+  --color-paper: var(--paper);
+  --color-sage: var(--sage);
+  --font-display: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-sans: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-serif: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
+  --shadow-card: 0 18px 50px -24px color-mix(in oklab, var(--forest) 45%, transparent);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* brand palette */
+  --background: oklch(0.958 0.013 106);
+  --foreground: oklch(0.34 0.078 137);
+  --forest: oklch(0.34 0.078 137);
+  --forest-deep: oklch(0.29 0.07 140);
+  --leaf: oklch(0.75 0.175 133);
+  --cream: oklch(0.958 0.013 106);
+  --cream-deep: oklch(0.955 0.032 95);
+  --sand: oklch(0.912 0.084 90);
+  --sky: oklch(0.912 0.055 232);
+  --paper: oklch(0.995 0.004 106);
+  /* de-emphasis green for data marks — validated against --background for CVD separation from --leaf */
+  --sage: #6b7a5f;
+
+  --card: oklch(0.995 0.004 106);
+  --card-foreground: var(--forest);
+  --popover: oklch(0.995 0.004 106);
+  --popover-foreground: var(--forest);
+  --primary: var(--leaf);
+  --primary-foreground: oklch(0.29 0.07 140);
+  --secondary: oklch(0.94 0.018 106);
+  --secondary-foreground: var(--forest);
+  --muted: oklch(0.94 0.018 106);
+  --muted-foreground: oklch(0.52 0.05 137);
+  --accent: var(--leaf);
+  --accent-foreground: oklch(0.29 0.07 140);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.88 0.02 106);
+  --input: oklch(0.88 0.02 106);
+  --ring: var(--leaf);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  /* Slide-in reveals translate from the right; clip contains them without
+     creating a scroll container (unlike overflow:hidden). */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--leaf);
+    color: var(--forest-deep);
+  }
+}
+
+/* Display heading: heavy geometric uppercase, tight tracking */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* Editorial pull-statement: high-contrast serif, set large against the geometric sans.
+   Cormorant runs small on the em, so it is sized up relative to body copy. */
+@utility statement {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.4;
+}
+
+@utility eyebrow {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.75rem;
+}
+
+/* Soft organic curve used between sections on the reference site */
+@utility curve-top {
+  border-top-left-radius: 100% 4rem;
+  border-top-right-radius: 100% 4rem;
+}
+
+@utility curve-bottom {
+  border-bottom-left-radius: 100% 5rem;
+  border-bottom-right-radius: 100% 5rem;
+}
+
+@utility marquee-track {
+  animation: marquee-scroll 48s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
