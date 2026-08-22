@@ -14,22 +14,22 @@ const cards = [
     clipId: "leaf-service-1",
     clip: LEAF_1,
     tall: false,
-    heading: "Gardens shaped around a life",
-    copy: "Private residences, villas and palaces where the landscape is designed around how a family actually lives outdoors.",
-    cta: "Our expertise",
-    image: images.residential,
-    alt: "Residential garden by Francis Landscapes in Bsalim, Lebanon",
+    heading: "Have a project?",
+    copy: "Submit pictures and some measurements and we'll come back with ballpark pricing — the cut-to-the-chase quote you can get from your lawn chair.",
+    cta: "Start your project quote",
+    image: images.contractors,
+    alt: "Belgard paving stone patio supplied by The Rusty Shovel",
   },
   {
     tone: "sky" as const,
     clipId: "leaf-service-2",
     clip: LEAF_2,
     tall: true,
-    heading: "Landscapes at the scale of a city",
-    copy: "Masterplans, public parks and streetscapes that set the structure and planting language for whole districts.",
-    cta: "Our expertise",
-    image: images.urban,
-    alt: "Urban planning scheme by Francis Landscapes in Beirut, Lebanon",
+    heading: "Need sprinklers?",
+    copy: "We make it easy to do it yourself. Send us a scale drawing of your yard and our team designs the system, quotes it, and packages it up with instructions.",
+    cta: "Start your DIY sprinkler quote",
+    image: images.diy,
+    alt: "DIY underground sprinkler system from The Rusty Shovel",
   },
 ];
 
@@ -51,7 +51,7 @@ export function ServiceCards() {
               />
               <p className="text-forest max-w-[34ch] text-[0.95rem] leading-relaxed">{card.copy}</p>
               <div className="flex flex-1 items-end">
-                <TextCta label={card.cta} to="/expertise" />
+                <TextCta label={card.cta} to="/what-we-do" />
               </div>
             </div>
 

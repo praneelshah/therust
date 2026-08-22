@@ -74,18 +74,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Francis Landscapes — Architecture and Urban Planning" },
+      { title: "The Rusty Shovel Landscape Shop — Design, Supply, Support" },
       {
         name: "description",
         content:
-          "Based in Lebanon, Francis Landscapes is a professional firm comprised of landscape architects and planners.",
+          "The Rusty Shovel Landscape Shop is your one-stop shop for all of your landscaping needs in Regina, Saskatchewan.",
       },
-      { name: "author", content: "Francis Landscapes" },
-      { property: "og:title", content: "Francis Landscapes — Architecture and Urban Planning" },
+      { name: "author", content: "The Rusty Shovel Landscape Shop" },
+      {
+        property: "og:title",
+        content: "The Rusty Shovel Landscape Shop — Design, Supply, Support",
+      },
       {
         property: "og:description",
         content:
-          "Founded in 1987, providing full planning, design and supervision services in landscape architecture, environmental planning and urban design.",
+          "Locally owned in Regina since 2010, supplying professional landscape contractors and DIY homeowners with irrigation, hardscapes, artificial turf, water features and landscape rock.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -102,6 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "128x128" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
   }),
   shellComponent: RootShell,

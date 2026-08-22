@@ -14,7 +14,7 @@ export function CtaBand() {
         <motion.img
           style={{ y, scale: 1.2 }}
           src={images.cta}
-          alt="Coastal resort landscape by Francis Landscapes in Abu Dhabi"
+          alt="Landscape lighting supplied by The Rusty Shovel"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -28,9 +28,9 @@ export function CtaBand() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="display text-paper max-w-[22ch] text-[2rem] lg:text-[3.1rem]"
           >
-            Let's talk about your site
+            Your backyard isn't going to build itself
           </motion.h3>
-          <PillCta label="Contact the studio" tone="paper" />
+          <PillCta label="Give us a call" tone="paper" />
         </div>
       </div>
     </section>

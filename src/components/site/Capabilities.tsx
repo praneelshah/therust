@@ -75,7 +75,7 @@ export function Capabilities() {
     <section ref={ref} className="overflow-hidden py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <SplitHeading
-          text="Landscapes that answer to their place, and outlast the brief"
+          text="A wide product selection, in stock in Regina"
           className="display text-forest mx-auto max-w-[22ch] text-center text-[2.6rem] sm:text-[3.6rem] lg:text-[4.4rem]"
         />
       </div>

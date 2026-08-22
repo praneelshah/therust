@@ -7,18 +7,18 @@ import { ArrowRight, Menu, X } from "lucide-react";
 export type SiteRoute =
   | "/"
   | "/about"
-  | "/expertise"
-  | "/projects"
-  | "/gallery"
+  | "/what-we-do"
+  | "/products"
+  | "/inspiration"
   | "/locations"
-  | "/project-list"
-  | "/contact";
+  | "/product-list"
+  | "/contact-us";
 
 const nav: { label: string; to: SiteRoute }[] = [
-  { label: "About", to: "/about" },
-  { label: "Expertise", to: "/expertise" },
-  { label: "Projects", to: "/projects" },
-  { label: "Gallery", to: "/gallery" },
+  { label: "About us", to: "/about" },
+  { label: "What we do", to: "/what-we-do" },
+  { label: "Products", to: "/products" },
+  { label: "Inspiration", to: "/inspiration" },
 ];
 
 export function Header() {
@@ -40,13 +40,18 @@ export function Header() {
       className="absolute inset-x-0 top-0 z-50 bg-transparent transition-colors duration-500"
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 lg:px-8">
-        <Link to="/" className="flex items-center gap-3" aria-label="Francis Landscapes home">
-          <Landmark />
-          <span className="display text-paper text-[1.15rem] leading-[0.85] tracking-[-0.03em]">
-            Francis
-            <br />
-            Landscapes
-          </span>
+        <Link
+          to="/"
+          className="flex items-center"
+          aria-label="The Rusty Shovel Landscape Shop home"
+        >
+          <img
+            src="/logo.png"
+            alt="The Rusty Shovel Landscape Shop"
+            width={340}
+            height={156}
+            className="h-12 w-auto lg:h-16"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
@@ -105,7 +110,7 @@ export function Header() {
 export function PillCta({
   label,
   tone = "leaf",
-  to = "/contact",
+  to = "/contact-us",
 }: {
   label: string;
   tone?: "leaf" | "paper";
@@ -133,7 +138,7 @@ export function PillCta({
   );
 }
 
-export function TextCta({ label, to = "/projects" }: { label: string; to?: SiteRoute }) {
+export function TextCta({ label, to = "/products" }: { label: string; to?: SiteRoute }) {
   return (
     <Link to={to} className="eyebrow text-forest group inline-flex items-center gap-2">
       {label}
@@ -141,20 +146,5 @@ export function TextCta({ label, to = "/projects" }: { label: string; to?: SiteR
         <ArrowRight className="h-4 w-4" strokeWidth={3} />
       </span>
     </Link>
-  );
-}
-
-/**
- * Wordmark: a planted terrace stepping down to water — the section the firm's
- * work returns to again and again.
- */
-function Landmark() {
-  return (
-    <svg width="40" height="44" viewBox="0 0 40 44" fill="none" aria-hidden="true">
-      <path d="M6 8h28v6H6z" fill="currentColor" className="text-paper" />
-      <path d="M10 18h20v6H10z" fill="currentColor" className="text-leaf" />
-      <path d="M14 28h12v6H14z" fill="currentColor" className="text-paper" />
-      <path d="M4 38h32" stroke="currentColor" strokeWidth="2.5" className="text-leaf" />
-    </svg>
   );
 }

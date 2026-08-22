@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { heroSlides } from "@/lib/site-data";
+import { heroSlides, site } from "@/lib/site-data";
 import { SplitHeading } from "./motion-primitives";
 
 /** Matches the reference site: a full-bleed slideshow crossfading every 4s. */
@@ -31,7 +31,7 @@ export function Hero() {
           <motion.img
             key={slide}
             src={slide}
-            alt="Landscape architecture by Francis Landscapes"
+            alt="Landscape projects supplied by The Rusty Shovel Landscape Shop"
             fetchPriority={i === 0 ? "high" : "low"}
             initial={false}
             animate={{ opacity: index === i ? 1 : 0 }}
@@ -44,14 +44,26 @@ export function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-between px-6 pt-36 pb-28 lg:px-8"
+        className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-start px-6 pt-36 pb-28 lg:px-8"
       >
         <SplitHeading
           as="h1"
           tone="paper"
-          text="Building landscapes that last"
+          text="Great projects start at The Shovel"
           className="display text-paper max-w-[14ch] text-[13vw] leading-[0.9] sm:text-[12vw] lg:text-[7.6rem]"
         />
+
+        {/* Phone and tablet only — on laptop up the headline carries the hero alone. */}
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="text-paper/85 mt-7 max-w-[46ch] text-[0.78rem] leading-[1.9] lg:hidden"
+        >
+          {site.tagline}. Supplying professional landscape contractors and DIY homeowners in Regina
+          since {site.founded} — irrigation, hardscapes, artificial turf, water features, landscape
+          rock and everything in between.
+        </motion.p>
       </motion.div>
 
       {/* slide indicators */}

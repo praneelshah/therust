@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { motion } from "motion/react";
 import { quotes } from "@/lib/site-data";
 import { SplitHeading } from "./motion-primitives";
-import { SliderButton } from "./ProjectsSlider";
+import { SliderButton } from "./ProductsSlider";
 
 const slides = [...quotes, ...quotes, ...quotes];
 
@@ -29,7 +29,7 @@ export function Quotes() {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <SplitHeading
           as="h3"
-          text="What the practice stands for"
+          text="What the shop stands for"
           className="display text-forest mx-auto max-w-[26ch] text-center text-[2.4rem] sm:text-[3.2rem] lg:text-[4rem]"
         />
       </div>

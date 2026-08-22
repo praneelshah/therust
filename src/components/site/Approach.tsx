@@ -13,7 +13,7 @@ export function Approach() {
         <div>
           <SplitHeading
             as="h3"
-            text="How we design"
+            text="How it works"
             className="display text-forest max-w-[12ch] text-[2.8rem] sm:text-[3.4rem] lg:text-[4.2rem]"
           />
 

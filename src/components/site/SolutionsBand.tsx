@@ -15,7 +15,7 @@ export function SolutionsBand() {
         <motion.img
           style={{ y, scale: 1.15 }}
           src={images.solutions}
-          alt="Leisure resort landscape by Francis Landscapes in Dammam, Saudi Arabia"
+          alt="Backyard waterfall and patio built with materials from The Rusty Shovel"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -25,15 +25,15 @@ export function SolutionsBand() {
           <SplitHeading
             as="h3"
             tone="paper"
-            text="Strong, simple design rooted in each site"
+            text="More than just a supplier"
             className="display text-paper max-w-[24ch] text-[2.8rem] sm:text-[4rem] lg:text-[5.4rem]"
           />
           <p className="text-paper max-w-[56ch] text-[0.95rem] leading-relaxed">
-            The Firm embodies a commitment to creative solutions that melds with cultural desires
-            and functionality — incorporating the cultural and environmental forces that are unique
-            to each site.
+            Planning and installing your own outdoor oasis can be tough. That's where we come in —
+            landscape design services, free DIY project quotes, installation resources and
+            knowledge, and an expansive stock of all the products you need to do it.
           </p>
-          <PillCta label="About the firm" to="/about" />
+          <PillCta label="About the shop" to="/about" />
         </div>
       </div>
     </section>

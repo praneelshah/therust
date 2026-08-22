@@ -11,13 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ExpertiseRouteImport } from './routes/expertise'
-import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LocationsRouteImport } from './routes/locations'
-import { Route as ProjectListRouteImport } from './routes/project-list'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as ProjectSlugRouteImport } from './routes/project.$slug'
+import { Route as ProductListRouteImport } from './routes/product-list'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,19 +29,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExpertiseRoute = ExpertiseRouteImport.update({
-  id: '/expertise',
-  path: '/expertise',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GalleryRoute = GalleryRouteImport.update({
-  id: '/gallery',
-  path: '/gallery',
+const InspirationRoute = InspirationRouteImport.update({
+  id: '/inspiration',
+  path: '/inspiration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsRoute = LocationsRouteImport.update({
@@ -49,102 +44,107 @@ const LocationsRoute = LocationsRouteImport.update({
   path: '/locations',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectListRoute = ProjectListRouteImport.update({
-  id: '/project-list',
-  path: '/project-list',
+const ProductListRoute = ProductListRouteImport.update({
+  id: '/product-list',
+  path: '/product-list',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectSlugRoute = ProjectSlugRouteImport.update({
-  id: '/project/$slug',
-  path: '/project/$slug',
+const WhatWeDoRoute = WhatWeDoRouteImport.update({
+  id: '/what-we-do',
+  path: '/what-we-do',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/contact': typeof ContactRoute
-  '/expertise': typeof ExpertiseRoute
-  '/gallery': typeof GalleryRoute
+  '/contact-us': typeof ContactUsRoute
+  '/inspiration': typeof InspirationRoute
   '/locations': typeof LocationsRoute
-  '/project-list': typeof ProjectListRoute
-  '/projects': typeof ProjectsRoute
-  '/project/$slug': typeof ProjectSlugRoute
+  '/product-list': typeof ProductListRoute
+  '/products': typeof ProductsRoute
+  '/what-we-do': typeof WhatWeDoRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/contact': typeof ContactRoute
-  '/expertise': typeof ExpertiseRoute
-  '/gallery': typeof GalleryRoute
+  '/contact-us': typeof ContactUsRoute
+  '/inspiration': typeof InspirationRoute
   '/locations': typeof LocationsRoute
-  '/project-list': typeof ProjectListRoute
-  '/projects': typeof ProjectsRoute
-  '/project/$slug': typeof ProjectSlugRoute
+  '/product-list': typeof ProductListRoute
+  '/products': typeof ProductsRoute
+  '/what-we-do': typeof WhatWeDoRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/contact': typeof ContactRoute
-  '/expertise': typeof ExpertiseRoute
-  '/gallery': typeof GalleryRoute
+  '/contact-us': typeof ContactUsRoute
+  '/inspiration': typeof InspirationRoute
   '/locations': typeof LocationsRoute
-  '/project-list': typeof ProjectListRoute
-  '/projects': typeof ProjectsRoute
-  '/project/$slug': typeof ProjectSlugRoute
+  '/product-list': typeof ProductListRoute
+  '/products': typeof ProductsRoute
+  '/what-we-do': typeof WhatWeDoRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/contact'
-    | '/expertise'
-    | '/gallery'
+    | '/contact-us'
+    | '/inspiration'
     | '/locations'
-    | '/project-list'
-    | '/projects'
-    | '/project/$slug'
+    | '/product-list'
+    | '/products'
+    | '/what-we-do'
+    | '/product/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/contact'
-    | '/expertise'
-    | '/gallery'
+    | '/contact-us'
+    | '/inspiration'
     | '/locations'
-    | '/project-list'
-    | '/projects'
-    | '/project/$slug'
+    | '/product-list'
+    | '/products'
+    | '/what-we-do'
+    | '/product/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/contact'
-    | '/expertise'
-    | '/gallery'
+    | '/contact-us'
+    | '/inspiration'
     | '/locations'
-    | '/project-list'
-    | '/projects'
-    | '/project/$slug'
+    | '/product-list'
+    | '/products'
+    | '/what-we-do'
+    | '/product/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  ContactRoute: typeof ContactRoute
-  ExpertiseRoute: typeof ExpertiseRoute
-  GalleryRoute: typeof GalleryRoute
+  ContactUsRoute: typeof ContactUsRoute
+  InspirationRoute: typeof InspirationRoute
   LocationsRoute: typeof LocationsRoute
-  ProjectListRoute: typeof ProjectListRoute
-  ProjectsRoute: typeof ProjectsRoute
-  ProjectSlugRoute: typeof ProjectSlugRoute
+  ProductListRoute: typeof ProductListRoute
+  ProductsRoute: typeof ProductsRoute
+  WhatWeDoRoute: typeof WhatWeDoRoute
+  ProductSlugRoute: typeof ProductSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -163,25 +163,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/expertise': {
-      id: '/expertise'
-      path: '/expertise'
-      fullPath: '/expertise'
-      preLoaderRoute: typeof ExpertiseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gallery': {
-      id: '/gallery'
-      path: '/gallery'
-      fullPath: '/gallery'
-      preLoaderRoute: typeof GalleryRouteImport
+    '/inspiration': {
+      id: '/inspiration'
+      path: '/inspiration'
+      fullPath: '/inspiration'
+      preLoaderRoute: typeof InspirationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations': {
@@ -191,25 +184,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/project-list': {
-      id: '/project-list'
-      path: '/project-list'
-      fullPath: '/project-list'
-      preLoaderRoute: typeof ProjectListRouteImport
+    '/product-list': {
+      id: '/product-list'
+      path: '/product-list'
+      fullPath: '/product-list'
+      preLoaderRoute: typeof ProductListRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/project/$slug': {
-      id: '/project/$slug'
-      path: '/project/$slug'
-      fullPath: '/project/$slug'
-      preLoaderRoute: typeof ProjectSlugRouteImport
+    '/what-we-do': {
+      id: '/what-we-do'
+      path: '/what-we-do'
+      fullPath: '/what-we-do'
+      preLoaderRoute: typeof WhatWeDoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -218,13 +218,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  ContactRoute: ContactRoute,
-  ExpertiseRoute: ExpertiseRoute,
-  GalleryRoute: GalleryRoute,
+  ContactUsRoute: ContactUsRoute,
+  InspirationRoute: InspirationRoute,
   LocationsRoute: LocationsRoute,
-  ProjectListRoute: ProjectListRoute,
-  ProjectsRoute: ProjectsRoute,
-  ProjectSlugRoute: ProjectSlugRoute,
+  ProductListRoute: ProductListRoute,
+  ProductsRoute: ProductsRoute,
+  WhatWeDoRoute: WhatWeDoRoute,
+  ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

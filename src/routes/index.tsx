@@ -4,7 +4,7 @@ import { Hero } from "@/components/site/Hero";
 import { ServiceCards } from "@/components/site/ServiceCards";
 import { SolutionsBand } from "@/components/site/SolutionsBand";
 import { Capabilities } from "@/components/site/Capabilities";
-import { ProjectsSlider } from "@/components/site/ProjectsSlider";
+import { ProductsSlider } from "@/components/site/ProductsSlider";
 import { Approach } from "@/components/site/Approach";
 import { Quotes } from "@/components/site/Quotes";
 import { Geography } from "@/components/site/Geography";
@@ -12,9 +12,9 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Footer } from "@/components/site/Footer";
 import { images } from "@/lib/site-data";
 
-const title = "Francis Landscapes — Landscape Architecture and Urban Planning";
+const title = "The Rusty Shovel Landscape Shop — Design, Supply, Support";
 const description =
-  "Based in Lebanon, Francis Landscapes is a professional firm comprised of landscape architects and planners. Founded in 1987, providing full planning, design and supervision services in landscape architecture, environmental planning and urban design.";
+  "Regina's landscape supply shop. Paving stone, retaining walls, DIY sprinkler systems, artificial turf, water features, landscape lighting and decorative rock — supplying professional landscape contractors and DIY homeowners since 2010.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,7 +42,7 @@ function Index() {
         <Capabilities />
         <Geography />
         <SolutionsBand />
-        <ProjectsSlider />
+        <ProductsSlider />
         <Approach />
         <Quotes />
         <CtaBand />

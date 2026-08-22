@@ -1,22 +1,22 @@
 import { Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { site } from "@/lib/site-data";
+import { site, social } from "@/lib/site-data";
 import { Reveal } from "./motion-primitives";
 import type { SiteRoute } from "./Header";
 
 const explore: { label: string; to: SiteRoute }[] = [
   { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Expertise", to: "/expertise" },
-  { label: "Projects", to: "/projects" },
-  { label: "Gallery", to: "/gallery" },
-  { label: "Contact", to: "/contact" },
+  { label: "About us", to: "/about" },
+  { label: "What we do", to: "/what-we-do" },
+  { label: "Products", to: "/products" },
+  { label: "Inspiration", to: "/inspiration" },
+  { label: "Contact us", to: "/contact-us" },
 ];
 
-const projectLinks: { label: string; to: SiteRoute }[] = [
-  { label: "Geographical location", to: "/locations" },
-  { label: "Selected projects", to: "/projects" },
-  { label: "Partial list of projects", to: "/project-list" },
+const shopLinks: { label: string; to: SiteRoute }[] = [
+  { label: "Location & hours", to: "/locations" },
+  { label: "All products", to: "/products" },
+  { label: "Everything we stock", to: "/product-list" },
 ];
 
 export function Footer() {
@@ -40,9 +40,9 @@ export function Footer() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="eyebrow text-forest">Beirut studio</p>
+          <p className="eyebrow text-forest">The shop</p>
           <address className="mt-6 text-[0.95rem] leading-relaxed not-italic">
-            {site.name}
+            {site.fullName}
             <br />
             {site.address.line1}
             <br />
@@ -52,10 +52,10 @@ export function Footer() {
             <br />
             {site.address.city}
           </address>
-          <p className="mt-5 text-[0.95rem]">T {site.phone}</p>
+          <p className="mt-5 text-[0.95rem]">P {site.phone}</p>
           <p className="text-[0.95rem]">F {site.fax}</p>
 
-          <p className="eyebrow text-forest mt-10">Email the studio</p>
+          <p className="eyebrow text-forest mt-10">Email the shop</p>
           <a href={`mailto:${site.email}`} className="group mt-5 flex items-center gap-3">
             <span className="bg-leaf text-forest-deep flex h-11 w-11 items-center justify-center rounded-full">
               <Mail className="h-4.5 w-4.5" strokeWidth={2.5} />
@@ -65,9 +65,9 @@ export function Footer() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="eyebrow text-forest">Projects</p>
+          <p className="eyebrow text-forest">Shop & supply</p>
           <ul className="mt-6 flex flex-col gap-3">
-            {projectLinks.map((item) => (
+            {shopLinks.map((item) => (
               <li key={item.label}>
                 <Link to={item.to} className="text-[0.95rem] hover:underline">
                   {item.label}
@@ -76,20 +76,36 @@ export function Footer() {
             ))}
           </ul>
 
-          <p className="eyebrow text-forest mt-10">The practice</p>
+          <p className="eyebrow text-forest mt-10">Follow along</p>
+          <ul className="mt-5 flex flex-col gap-3">
+            {social.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[0.95rem] hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p className="eyebrow text-forest mt-10">The shop</p>
           <p className="mt-5 text-[0.95rem] leading-relaxed">
-            Landscape architecture, environmental planning and urban design.
+            {site.tagline}
             <br />
-            Founded {site.founded}, Beirut.
+            Locally owned in Regina since {site.founded}.
           </p>
         </Reveal>
       </div>
 
       <div className="border-forest/15 mx-auto mt-16 flex max-w-[1440px] flex-col gap-3 border-t px-6 pt-8 text-[0.8rem] lg:flex-row lg:justify-between lg:px-8">
         <p>
-          © {new Date().getFullYear()} {site.name.toUpperCase()}
+          © {new Date().getFullYear()} {site.fullName.toUpperCase()}
         </p>
-        <p>Copyrighted material may not be reproduced without the written consent of its owner.</p>
+        <p>Supplying professional landscape contractors and DIY homeowners.</p>
       </div>
     </footer>
   );
